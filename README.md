@@ -100,6 +100,6 @@ prompt-builder/
 
 Released under the [MIT License](LICENSE).
 
-MIT. See [LICENSE](LICENSE).
+See [LICENSE](LICENSE).
 
 Unofficial fan project, not affiliated with xAI or Grok.
