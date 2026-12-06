@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Builder · write clearer prompts</title>
+  <meta name="description" content="A guided prompt-writing tool: role, goal, context, constraints, format and examples. See a live prompt, a score for clarity, specificity and constraints, tips, and a template library.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">Say what you mean</p>
+      <h1>Prompt Builder</h1>
+      <p class="lede">Fill in six fields, watch the prompt take shape, and see how clear, specific and well-bounded it is.</p>
+    </div>
+  </header>
+
+  <div class="wrap shell">
+    <main class="form" id="form" aria-label="Prompt fields">
+      <label class="field"><span>1. Role <em>who is answering</em></span>
+        <textarea id="role" rows="2" placeholder="You are a patient math tutor who explains with everyday examples."></textarea></label>
+      <label class="field"><span>2. Goal <em>what you want done</em></span>
+        <textarea id="goal" rows="2" placeholder="Explain fractions to a ten-year-old so they can add 1/2 and 1/4."></textarea></label>
+      <label class="field"><span>3. Context <em>background, audience, inputs</em></span>
+        <textarea id="context" rows="4" placeholder="The learner struggles with abstract ideas and likes pizza analogies..."></textarea></label>
+      <div class="field"><span>4. Constraints <em>rules and limits</em></span>
+        <div id="constraints"></div>
+        <button type="button" class="btn small" id="add-constraint">Add a constraint</button></div>
+      <label class="field"><span>5. Output format <em>what the answer looks like</em></span>
+        <textarea id="format" rows="2" placeholder="Three short steps, then one practice question."></textarea></label>
+      <div class="field"><span>6. Examples <em>input and the output you want</em></span>
+        <div id="examples"></div>
+        <button type="button" class="btn small" id="add-example">Add an example</button></div>
+    </main>
+
+    <aside class="side">
+      <section class="panel" aria-label="Score">
+        <div class="scorehead"><div class="big" id="overall">0</div><div><strong id="label">Empty</strong><div class="muted small">overall score</div></div></div>
+        <div id="bars" class="bars"></div>
+        <h2>Tips</h2>
+        <ul id="tips" class="tips"></ul>
+      </section>
+      <section class="panel" aria-label="Live prompt">
+        <div class="head"><h2>Live prompt</h2>
+          <select id="style" aria-label="Prompt style"></select></div>
+        <pre id="preview" class="preview"></pre>
+        <p class="muted small" id="count"></p>
+        <div class="row">
+          <button type="button" class="btn primary" id="copy">Copy prompt</button>
+          <button type="button" class="btn" id="dl-txt">Download .txt</button>
+          <button type="button" class="btn" id="dl-md">Download .md</button>
+          <button type="button" class="btn" id="dl-json">Download .json</button>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" id="save">Save to my prompts</button>
+          <label class="btn filebtn">Import<input type="file" id="import-file" accept=".json,.md,text/markdown,application/json" hidden></label>
+          <button type="button" class="btn danger" id="clear">Clear</button>
+        </div>
+        <p class="toast" id="toast" role="status"></p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="wrap lib" aria-label="Template library">
+    <h2>Template library</h2>
+    <p class="muted">Pick one to load it into the fields, then make it yours. All examples are invented.</p>
+    <div class="chips" id="cats"></div>
+    <div class="tpls" id="tpls"></div>
+    <div id="mine-wrap" hidden>
+      <h2>My saved prompts</h2>
+      <div class="tpls" id="mine"></div>
+    </div>
+  </section>
+
+  <footer class="wrap foot">
+    <p>Everything runs in your browser. Your draft and saved prompts stay on this device. <a href="https://github.com/Bigo47025/prompt-builder">Source code</a> · MIT license.</p>
+    <p>Unofficial fan project, not affiliated with xAI or Grok.</p>
+  </footer>
+  <script src="core.js"></script>
+  <script src="templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
