@@ -1,6 +1,6 @@
 const assert = require("assert");
-const C = require("../core.js");
-const T = require("../templates.js");
+const C = require("../assets/js/core.js");
+const T = require("../assets/js/templates.js");
 
 assert.ok(T.length >= 8, "template library");
 T.forEach((t) => {
